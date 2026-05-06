@@ -13,7 +13,7 @@ st.set_page_config(page_title="Customers | Olist Analytics", layout="wide")
 st.title("Customer Analytics")
 st.caption("Repeat purchase behaviour, lifetime value, and churn segmentation")
 
-dfs    = load_data()
+dfs, is_sample = load_data()
 master = build_master(dfs)
 
 # ── Repeat vs one-time ────────────────────────────────────────────────────────

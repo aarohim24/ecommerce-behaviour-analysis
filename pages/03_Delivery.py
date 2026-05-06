@@ -14,7 +14,7 @@ st.set_page_config(page_title="Delivery | Olist Analytics", layout="wide")
 st.title("Delivery Performance")
 st.caption("Delivery time distribution and the impact of delays on customer satisfaction")
 
-dfs    = load_data()
+dfs, is_sample = load_data()
 master = build_master(dfs)
 deliv  = master[
     master["order_delivered_customer_date"].notna() &

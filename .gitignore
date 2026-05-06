@@ -1,6 +1,7 @@
-# Data files (download from Kaggle — do not commit)
+# Data files — raw full dataset and generated DB are not committed
 data/raw/
 data/processed/
+# data/sample/ is intentionally committed for Streamlit Cloud deployment
 
 # Python
 __pycache__/

@@ -12,7 +12,7 @@ st.set_page_config(page_title="Revenue | Olist Analytics", layout="wide")
 st.title("Revenue Analysis")
 st.caption("Top product categories by revenue and average order value by customer state")
 
-dfs    = load_data()
+dfs, is_sample = load_data()
 master = build_master(dfs)
 
 # ── Revenue by category ───────────────────────────────────────────────────────

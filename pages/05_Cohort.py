@@ -15,7 +15,7 @@ st.caption(
     "Retention = fraction returning in each subsequent month."
 )
 
-dfs    = load_data()
+dfs, is_sample = load_data()
 master = build_master(dfs)
 
 df = master[master["order_status"] == "delivered"].copy()

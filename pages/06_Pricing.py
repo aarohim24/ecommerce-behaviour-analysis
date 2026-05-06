@@ -15,7 +15,7 @@ st.caption(
     "Higher ratios indicate shipping costs that are large relative to item price."
 )
 
-dfs    = load_data()
+dfs, is_sample = load_data()
 master = build_master(dfs)
 
 df = master[

@@ -1,12 +1,23 @@
 """
 data_loader.py  —  Streamlit-cached data loading pipeline.
+Auto-detects full dataset (data/raw/) or sample dataset (data/sample/).
+The sample is committed to git for Streamlit Cloud compatibility.
 """
 import os, sqlite3
 import pandas as pd
 import streamlit as st
 
-RAW = os.path.join(os.path.dirname(__file__), "..", "data", "raw")
-DB  = os.path.join(os.path.dirname(__file__), "..", "data", "processed", "olist.db")
+_BASE   = os.path.join(os.path.dirname(__file__), "..")
+RAW     = os.path.join(_BASE, "data", "raw")
+SAMPLE  = os.path.join(_BASE, "data", "sample")
+DB      = os.path.join(_BASE, "data", "processed", "olist.db")
+
+def _data_dir() -> tuple[str, bool]:
+    """Return (data_dir, is_sample). Uses full data if available, else sample."""
+    probe = os.path.join(RAW, "olist_orders_dataset.csv")
+    if os.path.exists(probe):
+        return RAW, False
+    return SAMPLE, True
 
 CSV_MAP = {
     "customers":            "olist_customers_dataset.csv",
@@ -29,12 +40,13 @@ DATE_COLS = {
 }
 
 @st.cache_data(show_spinner="Loading dataset...")
-def load_data():
+def load_data() -> tuple[dict, bool]:
+    data_dir, is_sample = _data_dir()
     dfs = {}
     for name, fname in CSV_MAP.items():
-        path = os.path.join(RAW, fname)
+        path = os.path.join(data_dir, fname)
         dfs[name] = pd.read_csv(path, parse_dates=DATE_COLS.get(name, []), low_memory=False)
-    return dfs
+    return dfs, is_sample
 
 @st.cache_data(show_spinner="Building master table...")
 def build_master(_dfs):

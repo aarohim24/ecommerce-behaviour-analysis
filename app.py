@@ -176,7 +176,7 @@ with st.sidebar:
     """, unsafe_allow_html=True)
 
 # ── Load data ─────────────────────────────────────────────────────────────────
-dfs    = load_data()
+dfs, is_sample = load_data()
 master = build_master(dfs)
 orders = dfs["orders"]
 deliv  = master[master["order_status"] == "delivered"]

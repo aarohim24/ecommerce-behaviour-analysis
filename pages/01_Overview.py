@@ -14,7 +14,7 @@ st.set_page_config(page_title="Overview | Olist Analytics", layout="wide")
 st.title("Business Overview")
 st.caption("High-level KPIs and order conversion funnel — Olist E-Commerce (2016–2018)")
 
-dfs    = load_data()
+dfs, is_sample = load_data()
 master = build_master(dfs)
 orders = dfs["orders"]
 deliv  = master[master["order_status"] == "delivered"]
